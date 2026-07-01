@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="bubble"></div>
+      <div id="duck">
+        <!-- all clips preloaded and stacked; only the active one is shown (no src swap = no flash) -->
+        <video data-clip="chill"  class="on" src="../assets/duck/chill.webm"  loop muted playsinline preload="auto"></video>
+        <video data-clip="fish"   src="../assets/duck/fish.webm"   loop muted playsinline preload="auto"></video>
+        <video data-clip="work"   src="../assets/duck/work.webm"   loop muted playsinline preload="auto"></video>
+        <video data-clip="sleep"  src="../assets/duck/sleep.webm"  loop muted playsinline preload="auto"></video>
+        <video data-clip="cycle"  src="../assets/duck/cycle.webm"  loop muted playsinline preload="auto"></video>
+        <video data-clip="waddle" src="../assets/duck/waddle.webm" loop muted playsinline preload="auto"></video>
+        <video data-clip="coffee" src="../assets/duck/coffee.webm" loop muted playsinline preload="auto"></video>
+        <video data-clip="stretch" src="../assets/duck/stretch.webm" loop muted playsinline preload="auto"></video>
+        <video data-clip="angry"  src="../assets/duck/angry.webm"  loop muted playsinline preload="auto"></video>
+      </div>
+    </div>
+    <script type="module" src="duck.js"></script>
+  </body>
+</html>

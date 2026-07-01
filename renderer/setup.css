@@ -1,0 +1,41 @@
+/* Warm Produck + duck-pond theme: cream canvas, ink text, brand-orange accent. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #fbf3e6; --card: #fffaf0; --line: #e7d8be;
+  --ink: #2a2018; --muted: #8a7a64;
+  --orange: #ff7a1a; --orange-deep: #e85d00; --orange-soft: #f89a33;
+}
+body { background: var(--bg); color: var(--ink); font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.wrap { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-align: center; }
+.brand span { color: var(--orange-deep); }
+header { display: flex; justify-content: space-between; align-items: baseline; }
+header h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+#count { font-size: 0.95rem; font-weight: 800; color: var(--orange-deep); }
+
+/* pond scene hero with reward lily pads floating on the water */
+.hero { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(140, 90, 20, 0.18); }
+.pond { width: 100%; height: 200px; object-fit: cover; display: block; }
+#pads { position: absolute; inset: 0; pointer-events: none; }
+#pads span { position: absolute; font-size: 22px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2)); animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+.controls { display: flex; flex-direction: column; gap: 12px; }
+.ctl { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; font-size: 0.92rem; color: var(--muted); }
+.row b { color: var(--ink); font-size: 1.05rem; }
+input[type="range"] { width: 100%; accent-color: var(--orange); }
+
+.chk { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--ink); cursor: pointer; }
+.chk input { width: 17px; height: 17px; accent-color: var(--orange); }
+
+#start { margin-top: 2px; background: linear-gradient(120deg, var(--orange), var(--orange-soft)); color: #3a1c00; border: none; font-weight: 800; font-size: 1.05rem; padding: 14px; border-radius: 13px; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 122, 26, 0.35); transition: transform 0.12s; }
+#start:active { transform: scale(0.97); }
+.hint { font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.4; }
+
+/* win banner over the pond */
+#win { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255, 250, 240, 0.94); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+#win h2 { font-size: 1.05rem; font-weight: 800; color: var(--orange-deep); }
+#win p { font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.hidden { display: none; }

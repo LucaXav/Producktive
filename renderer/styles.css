@@ -1,0 +1,38 @@
+/* Full-screen invisible canvas; only the small duck in its corner is clickable. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  background: transparent; overflow: hidden;
+  pointer-events: none; user-select: none;
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+}
+
+/* the duck lives small in a corner and never roams */
+#stage {
+  position: fixed; right: 20px; bottom: 12px;
+  width: 104px; pointer-events: auto; cursor: grab;
+}
+#stage:active { cursor: grabbing; }
+#duck { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+#duck video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; transition: opacity 0.12s linear; pointer-events: none;
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.22));
+}
+#duck video.on { opacity: 1; }
+
+/* speech bubble */
+#bubble {
+  position: absolute; bottom: 100%; left: 50%;
+  transform: translateX(-50%) translateY(0) scale(0.6);
+  opacity: 0; background: #fff8ef; color: #241a10;
+  font-size: 13px; font-weight: 700; line-height: 1.25;
+  padding: 8px 12px; border-radius: 12px; max-width: 200px; text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+#bubble.show { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1); }
+#bubble::after {
+  content: ""; position: absolute; top: 100%; left: 50%;
+  transform: translateX(-50%); border: 6px solid transparent; border-top-color: #fff8ef;
+}
