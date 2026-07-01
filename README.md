@@ -62,6 +62,18 @@ Package a macOS app:
 npm run dist       # electron-builder -> dist/
 ```
 
+## Bundled skill
+
+producktive ships with an agent skill that teaches how one part of it is built:
+
+- [`skills/electron-dock-setup`](skills/electron-dock-setup/SKILL.md) — set up and
+  control how an Electron app appears in the macOS Dock (custom icon, menu-bar-only
+  mode, Dock-click-to-reopen, bounce/badge, and keeping a transparent overlay from
+  spawning a second Dock icon). Grounded in producktive's own `main.js` / `window.js`.
+
+Drop the `skills/` folder into a Claude Code `skills/` directory (or plug it into an
+open-source skills collection) to use it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
