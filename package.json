@@ -1,0 +1,31 @@
+{
+  "name": "producktive",
+  "productName": "producktive",
+  "version": "1.0.0",
+  "description": "A watercolor duck that lives on your screen and keeps you on task.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.xander.producktive",
+    "productName": "producktive",
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}
